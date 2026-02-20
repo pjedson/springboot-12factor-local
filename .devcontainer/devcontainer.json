@@ -1,0 +1,37 @@
+{
+  "name": "Java 21 Dev Container",
+  "build": {
+    "dockerfile": "Dockerfile",
+    "context": ".."
+  },
+  "features": {
+    "ghcr.io/devcontainers/features/docker-in-docker:2": {}
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "GitHub.github-vscode-theme",
+        "vscjava.vscode-java-pack",
+        "vscjava.vscode-java-test",
+        "vscjava.vscode-java-debug",
+        "redhat.java",
+        "vscjava.vscode-spring-initializr",
+        "vscjava.vscode-spring-boot-dashboard",
+        "vmware.vscode-spring-boot",
+        "vmware.vscode-boot-dev-pack"
+      ]
+    }
+  },
+  "mounts": [
+    "source=var-lib-docker,target=/var/lib/docker,type=volume",
+    "source=kube,target=/home/vscode/.kube,type=volume"
+  ],
+  "remoteUser": "vscode",
+  "runArgs": [
+    "--privileged",
+    "--init"
+  ],
+  "postAttachCommand": {
+  "inform": "echo '' && echo '╔══════════════════════════════════╗' && echo '║  ✅ Container is ready for use!  ║' && echo '╚══════════════════════════════════╝' && echo ''"
+}
+}
