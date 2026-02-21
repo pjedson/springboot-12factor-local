@@ -42,7 +42,9 @@ RUN curl -fsSL -o get_helm.sh https://raw.githubusercontent.com/helm/helm/main/s
     rm get_helm.sh
 # Set up Maven cache directory
 RUN mkdir -p /home/vscode/.m2 && \
-    chown -R vscode:vscode /home/vscode/.m2
+    chown -R vscode:vscode /home/vscode/.m2 && \
+    mkdir -p /home/vscode/.kube && \
+    chown -R vscode:vscode /home/vscode/.kube
 
 # Create non-root vscode user (as expected by VS Code dev containers)
 # RUN useradd -m vscode \
