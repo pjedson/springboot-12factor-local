@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: wisdom-api-service
+  namespace: wisdom
+  labels:
+    app: wisdom-api
+spec:
+  selector:
+    app: wisdom-api
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 8080
+      name: wisdom-api-http

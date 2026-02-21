@@ -1,0 +1,47 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: wisdom-api-deployment
+  namespace: wisdom
+  labels:
+    app: wisdom-api
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: wisdom-api
+  template:
+    metadata:
+      labels:
+        app: wisdom-api
+    spec:
+      containers:
+      - name: wisdom-api
+        image: wisdom-api:0.0.1
+        ports:
+          - containerPort: 8080
+        env:
+          - name: PGHOST
+            value: "localdb-rw.postgres.svc.cluster.local"
+          - name: PGPORT
+            value: "5432"
+          - name: PGDATABASE
+            value: "localdb"
+          - name: PGUSER
+            valueFrom:
+              secretKeyRef:
+                name: db-secret
+                key: USERNAME
+          - name: PGPASSWORD
+            valueFrom:
+              secretKeyRef:
+                name: db-secret
+                key: PASSWORD 
+        livenessProbe:
+          httpGet:
+            path: /actuator/health/liveness
+            port: 8080
+        readinessProbe:
+          httpGet:
+            path: /actuator/health/readiness
+            port: 8080
