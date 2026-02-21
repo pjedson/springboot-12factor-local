@@ -14,4 +14,8 @@ public class WisdomApiApplication {
 	public static void main(String[] args) {
 		SpringApplication.run(WisdomApiApplication.class, args);
 	}
+@Bean
+	MeterRegistryCustomizer<MeterRegistry> metricsCommonTags(@Value("${spring.application.name}")String appName){
+		return registry -> registry.config().commonTags("app", appName);
+	}
 }
